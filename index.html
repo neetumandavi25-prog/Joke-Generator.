@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Joke Generator</title>
+</head>
+
+<style>
+  body {
+    display: flex;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .container {
+    border: 4px solid hsl(240, 6%, 7%);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 10px;
+    cursor: pointer;
+  }
+
+  #show-joke {
+    margin-top: 20px;
+    font-size: 18px;
+  }
+</style>
+
+<body>
+  <div class="container">
+    <h1>Joke Generator 😂</h1>
+
+    <!-- Category Select -->
+    <select id="category">
+      <option value="coding">Coding</option>
+      <option value="school">School</option>
+      <option value="animal">Animal</option>
+      <option value="general">General</option>
+    </select>
+
+    <br>
+    <button>Generate Joke</button>
+
+    <p id="show-joke"></p>
+  </div>
+
+  <script>
+    const jokes = {
+      coding: [
+        "Why do programmers prefer dark mode? Because light attracts bugs!",
+        "Why did the developer go broke? Because he used all his cache!",
+        "Why do Java developers wear glasses? Because they don’t C#!"
+      ],
+
+      school: [
+        "Why did the student eat homework? Because teacher said it's a piece of cake!",
+        "Why was school so hot? Because students had too many fans!",
+        "Why did the teacher wear sunglasses? Because students were bright!"
+      ],
+
+      animal: [
+        "Why don’t elephants use computers? Because they’re afraid of the mouse!",
+        "What do you call a sleeping bull? A bulldozer!",
+        "Why did the cow win an award? Because she was outstanding!",
+        "Why don’t horses ever get speeding tickets? Because they’re always under the limit!"
+        
+      ],
+
+      general: [
+        "Why did the tomato turn red? Because it saw salad dressing!",
+        "Why was the belt arrested? For holding up pants!",
+        "Why did the calendar get promoted? Because it had many dates!"
+      ]
+    };
+
+    const button = document.querySelector('button');
+    const showJoke = document.getElementById('show-joke');
+    const category = document.getElementById('category');
+
+    button.addEventListener('click', () => {
+      const selectedCategory = category.value;
+      const categoryJokes = jokes[selectedCategory];
+
+      const randomIndex = Math.floor(Math.random() * categoryJokes.length);
+      showJoke.textContent = categoryJokes[randomIndex];
+    });
+  </script>
+</body>
+</html>
